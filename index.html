@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Location Selection Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            color: #718096;
+            font-style: italic;
+        }
+        
+        .main-sections {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 6px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .section-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .section p, .section li {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        .section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .site-factors {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .site-factors h2 {
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .factor-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .factor-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .factor-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .factor-card h3 {
+            color: #2d3748;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        
+        .factor-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        .key-considerations {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 35px;
+            margin-top: 40px;
+            border: 3px dashed #667eea;
+        }
+        
+        .key-considerations h2 {
+            color: #667eea;
+            font-size: 1.9em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .considerations-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .consideration-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .consideration-item strong {
+            color: #667eea;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .footer-note {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .main-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .considerations-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏪 Store Location Selection Guide</h1>
+            <p>Strategic Framework for Optimal Retail Site Selection</p>
+        </div>
+        
+        <div class="main-sections">
+            <div class="section">
+                <span class="section-icon">📊</span>
+                <h2>Economic Conditions</h2>
+                <h3>Population & Employment</h3>
+                <ul>
+                    <li>Large, fully employed population = high purchasing power</li>
+                    <li>Evaluate population growth trends</li>
+                    <li>Consider long-term economic projections</li>
+                    <li>Assess employment levels in the area</li>
+                </ul>
+                <h3>Key Insight</h3>
+                <p>Locations involve commitment of resources over a long time horizon—choose areas with sustainable growth potential.</p>
+            </div>
+            
+            <div class="section">
+                <span class="section-icon">⚔️</span>
+                <h2>Competition</h2>
+                <h3>Market Saturation Analysis</h3>
+                <ul>
+                    <li>Assess level of direct competitors</li>
+                    <li>Evaluate complementary retailers</li>
+                    <li>Consider market gaps and opportunities</li>
+                    <li>Analyze competitive advantages</li>
+                </ul>
+                <h3>Strategic Approach</h3>
+                <p>Balance between avoiding oversaturated markets and leveraging cumulative attraction from similar retailers.</p>
+            </div>
+            
+            <div class="section">
+                <span class="section-icon">🎯</span>
+                <h2>Strategic Fit</h2>
+                <h3>Target Market Alignment</h3>
+                <ul>
+                    <li>Match demographic profiles with target customers</li>
+                    <li>Analyze lifestyle characteristics</li>
+                    <li>Assess consumer behavior patterns</li>
+                    <li>Evaluate shopping preferences</li>
+                </ul>
+                <h3>Critical Question</h3>
+                <p>Does the area have consumers who are attracted to your offering and interested in patronizing your store?</p>
+            </div>
+            
+            <div class="section">
+                <span class="section-icon">💰</span>
+                <h2>Operating Costs</h2>
+                <h3>Financial Considerations</h3>
+                <ul>
+                    <li>Labor costs and wage rates</li>
+                    <li>Rent and real estate expenses</li>
+                    <li>Proximity to distribution centers</li>
+                    <li>Local and state regulations</li>
+                    <li>Utility and maintenance costs</li>
+                </ul>
+                <h3>Cost-Benefit Analysis</h3>
+                <p>Operating costs can vary dramatically across areas—evaluate total cost of operations against revenue potential.</p>
+            </div>
+        </div>
+        
+        <div class="site-factors">
+            <h2>🔍 Specific Site Characteristics</h2>
+            <div class="factors-grid">
+                <div class="factor-card">
+                    <div class="factor-number">1</div>
+                    <h3>Traffic Flow & Accessibility</h3>
+                    <p><strong>Traffic Flow:</strong> Number of vehicles and pedestrians passing the site—critical for impulse purchases.</p>
+                    <p><strong>Accessibility:</strong> Ease of getting into and out of the site. Consider natural and artificial barriers.</p>
+                </div>
+                
+                <div class="factor-card">
+                    <div class="factor-number">2</div>
+                    <h3>Parking</h3>
+                    <p>Amount and quality of parking facilities are critical to overall accessibility. Consider parking ratios and avoid congestion that causes customer delays.</p>
+                </div>
+                
+                <div class="factor-card">
+                    <div class="factor-number">3</div>
+                    <h3>Visibility</h3>
+                    <p>Customers' ability to see the store from the street. More important for new stores, less critical for established brands with loyal customer bases.</p>
+                </div>
+                
+                <div class="factor-card">
+                    <div class="factor-number">4</div>
+                    <h3>Adjacent Tenants</h3>
+                    <p><strong>Cumulative Attraction:</strong> Complementary and competing retailers can build traffic. Clusters of similar stores often have greater drawing power than isolated locations.</p>
+                </div>
+                
+                <div class="factor-card">
+                    <div class="factor-number">5</div>
+                    <h3>Restrictions & Costs</h3>
+                    <p>Lease restrictions may limit signage, tenant types, or modifications. Better locations typically cost more—evaluate cost versus strategic importance.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="key-considerations">
+            <h2>📋 Trade Area Analysis</h2>
+            <div class="considerations-list">
+                <div class="consideration-item">
+                    <strong>Primary Trade Area</strong>
+                    Geographic area providing 50-70% of customers. Define by driving time rather than distance when possible.
+                </div>
+                
+                <div class="consideration-item">
+                    <strong>Secondary Trade Area</strong>
+                    Secondary importance zone generating 20-30% of sales. Important for understanding market reach.
+                </div>
+                
+                <div class="consideration-item">
+                    <strong>Natural Barriers</strong>
+                    Rivers, mountains, and geographic features that affect accessibility and trade area boundaries.
+                </div>
+                
+                <div class="consideration-item">
+                    <strong>Artificial Barriers</strong>
+                    Railroad tracks, highways, and urban infrastructure that impact customer flow and accessibility.
+                </div>
+                
+                <div class="consideration-item">
+                    <strong>Demographics</strong>
+                    Use U.S. Census data and GIS systems to analyze population characteristics, income levels, and household composition.
+                </div>
+                
+                <div class="consideration-item">
+                    <strong>Multiple Store Strategy</strong>
+                    Balance economies of scale from multiple locations against potential sales cannibalization.
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            ⭐ Remember: Location decisions are strategic and have long-term impacts. The best areas generate the highest long-term profits—not just immediate sales! ⭐
+        </div>
+    </div>
+</body>
+</html>
